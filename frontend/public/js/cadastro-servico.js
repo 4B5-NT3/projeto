@@ -7,9 +7,40 @@
 
   const serviceSlug = form.dataset.service || '';
   const statusEl = document.querySelector('#form-status');
-  const protocolBox = payment.querySelector('#payment-protocolo');
-  const priceEl = payment.querySelector('#payment-price');
-  const messageEl = payment.querySelector('#payment-message');
+  const paymentController = window.PortalMeiPagamento?.createController(payment);
+
+  const formatters = {
+    cpf(value) {
+      return value
+        .replace(/\D/g, '')
+        .slice(0, 11)
+        .replace(/^(\d{3})(?=\d)/, '$1.')
+        .replace(/^(\d{3}\.\d{3})(?=\d)/, '$1.')
+        .replace(/^(\d{3}\.\d{3}\.\d{3})(?=\d)/, '$1-');
+    },
+    telefone(value) {
+      let digits = value.replace(/\D/g, '');
+      if (digits.length >= 12 && digits.startsWith('55')) digits = digits.slice(2);
+      digits = digits.slice(0, 11);
+      if (digits.length <= 2) return digits;
+      const local = digits.slice(2);
+      const prefixLength = digits.length === 11 ? 5 : 4;
+      const prefix = local.slice(0, prefixLength);
+      const suffix = local.slice(prefixLength);
+      return `(${digits.slice(0, 2)}) ${prefix}${suffix ? `-${suffix}` : ''}`;
+    }
+  };
+
+  for (const [name, format] of Object.entries(formatters)) {
+    const field = form.elements[name];
+    if (!field) continue;
+    const applyMask = () => {
+      const formatted = format(field.value);
+      if (formatted !== field.value) field.value = formatted;
+    };
+    field.addEventListener('input', applyMask);
+    field.addEventListener('change', applyMask);
+  }
 
   let lastOrder = null;
 
@@ -22,11 +53,13 @@
 
   function renderReview() {
     review.replaceChildren();
-    for (const [name, label] of [
+    const fields = [
       ['nome', 'Nome'],
+      ...(form.elements.cpf ? [['cpf', 'CPF']] : []),
       ['telefone', 'Telefone'],
       ['email', 'E-mail']
-    ]) {
+    ];
+    for (const [name, label] of fields) {
       const term = document.createElement('dt');
       const value = document.createElement('dd');
       term.textContent = label;
@@ -35,27 +68,6 @@
     }
     review.hidden = false;
     paymentButton.hidden = false;
-  }
-
-  function applyOrderToDialog(order) {
-    if (protocolBox && order?.protocolo) {
-      protocolBox.textContent = `Protocolo registrado: ${order.protocolo}`;
-      protocolBox.hidden = false;
-    }
-    if (priceEl && order?.pagamento?.valorFormatado) {
-      priceEl.textContent = order.pagamento.valorFormatado;
-    }
-    if (messageEl && order?.pagamento) {
-      if (order.pagamento.sobConsulta) {
-        messageEl.textContent =
-          'O valor do suporte é confirmado com o atendimento antes de contratar.';
-      } else if (order.pagamento.disponivel) {
-        messageEl.textContent = 'Utilize os dados configurados abaixo para concluir o pagamento.';
-      } else {
-        messageEl.textContent =
-          'O valor acima é pelo serviço privado. O pagamento ainda está indisponível nesta prévia.';
-      }
-    }
   }
 
   form.addEventListener('submit', (event) => {
@@ -74,8 +86,7 @@
 
   paymentButton.addEventListener('click', async () => {
     if (lastOrder) {
-      applyOrderToDialog(lastOrder);
-      payment.showModal();
+      paymentController.openForOrder(lastOrder);
       return;
     }
 
@@ -89,12 +100,12 @@
         servico: serviceSlug,
         nome: form.elements.nome.value.trim(),
         telefone: form.elements.telefone.value.trim(),
-        email: form.elements.email.value.trim()
+        email: form.elements.email.value.trim(),
+        ...(form.elements.cpf ? { cpf: form.elements.cpf.value.trim() } : {})
       };
 
       lastOrder = await window.PortalMeiApi.criarPedido(payload);
-      applyOrderToDialog(lastOrder);
-      payment.showModal();
+      paymentController.openForOrder(lastOrder);
     } catch (error) {
       const details = error.details?.length ? ` (${error.details.join(' ')})` : '';
       setStatus(`${error.message || 'Erro ao registrar o pedido.'}${details}`, true);

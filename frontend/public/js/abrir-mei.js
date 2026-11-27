@@ -223,51 +223,10 @@
 
   show(0, false);
 
-  // Modal de pagamento alimentado pela resposta do backend
+  // Modal de pagamento integrado ao Mercado Pago
   const payment = document.querySelector('#payment');
   const openPaymentButton = document.querySelector('#open-payment');
-  const pixQrEl = document.querySelector('#pix-qr');
-  const pixCodeEl = document.querySelector('#pix-code');
-  const pixCopyArea = document.querySelector('#pix-copy-area');
-  const pixPending = document.querySelector('#pix-pending');
-  const cardCheckoutEl = document.querySelector('#card-checkout');
-  const cardCheckoutArea = document.querySelector('#card-checkout-area');
-  const cardPending = document.querySelector('#card-pending');
-  const protocolEl = document.querySelector('#payment-protocolo');
-
-  function renderPaymentConfig(order) {
-    const config = order?.pagamento || {};
-
-    if (protocolEl && order?.protocolo) {
-      protocolEl.textContent = `Protocolo registrado: ${order.protocolo}`;
-      protocolEl.hidden = false;
-    }
-
-    if (config.pixQrUrl) {
-      pixQrEl.src = config.pixQrUrl;
-      pixQrEl.hidden = false;
-    } else {
-      pixQrEl.hidden = true;
-    }
-
-    if (config.pixCode) {
-      pixCodeEl.value = config.pixCode;
-      pixCopyArea.hidden = false;
-    } else {
-      pixCopyArea.hidden = true;
-    }
-
-    pixPending.hidden = Boolean(config.pixQrUrl || config.pixCode);
-
-    if (config.cardCheckoutUrl) {
-      cardCheckoutEl.href = config.cardCheckoutUrl;
-      cardCheckoutArea.hidden = false;
-      cardPending.hidden = true;
-    } else {
-      cardCheckoutArea.hidden = true;
-      cardPending.hidden = false;
-    }
-  }
+  const paymentController = window.PortalMeiPagamento?.createController(payment);
 
   function buildPayload() {
     return {
@@ -302,8 +261,7 @@
 
   openPaymentButton?.addEventListener('click', async () => {
     if (lastOrder) {
-      renderPaymentConfig(lastOrder);
-      payment.showModal();
+      paymentController.openForOrder(lastOrder);
       return;
     }
 
@@ -317,8 +275,7 @@
 
     try {
       lastOrder = await window.PortalMeiApi.criarPedido(buildPayload());
-      renderPaymentConfig(lastOrder);
-      payment.showModal();
+      paymentController.openForOrder(lastOrder);
     } catch (error) {
       if (submitStatus) {
         const details = error.details?.length ? ` (${error.details.join(' ')})` : '';
@@ -329,18 +286,6 @@
     } finally {
       openPaymentButton.disabled = false;
       openPaymentButton.textContent = originalText;
-    }
-  });
-
-  document.querySelector('#copy-pix')?.addEventListener('click', async () => {
-    const copyStatus = document.querySelector('#copy-status');
-    try {
-      await navigator.clipboard.writeText(pixCodeEl.value);
-      copyStatus.textContent = 'Código Pix copiado.';
-    } catch {
-      pixCodeEl.focus();
-      pixCodeEl.select();
-      copyStatus.textContent = 'Selecione e copie o código Pix manualmente.';
     }
   });
 })();

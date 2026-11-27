@@ -1,5 +1,9 @@
 import fs from 'node:fs/promises';
-import { env } from '../config/env.js';
+import { fileURLToPath } from 'node:url';
+
+const DEFAULT_OCUPACOES_PATH = fileURLToPath(
+  new URL('../../data/ocupacoes-mei.json', import.meta.url)
+);
 
 function normalizeText(text) {
   return String(text || '')
@@ -8,7 +12,7 @@ function normalizeText(text) {
     .toLowerCase();
 }
 
-export function createOcupacoesService({ filePath = env.storage.ocupacoesPath } = {}) {
+export function createOcupacoesService({ filePath = DEFAULT_OCUPACOES_PATH } = {}) {
   let cache = null;
 
   async function loadAll() {

@@ -1,6 +1,9 @@
 # Dependências
 node_modules/
 
+# Vercel CLI local
+.vercel
+
 # Variáveis de ambiente locais
 .env
 .env.local

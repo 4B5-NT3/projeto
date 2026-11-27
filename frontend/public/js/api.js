@@ -50,6 +50,27 @@
         method: 'POST',
         body: JSON.stringify(payload)
       });
+    },
+    consultarPedido(protocolo) {
+      return request(`/pedidos/${encodeURIComponent(protocolo)}`);
+    },
+    obterConfigPagamento() {
+      return request('/pagamentos/config');
+    },
+    gerarPix(protocolo) {
+      return request('/pagamentos/pix', {
+        method: 'POST',
+        body: JSON.stringify({ protocolo })
+      });
+    },
+    gerarCheckoutCartao(protocolo) {
+      return request('/pagamentos/checkout', {
+        method: 'POST',
+        body: JSON.stringify({ protocolo })
+      });
+    },
+    consultarStatusPagamento(paymentId) {
+      return request(`/pagamentos/${encodeURIComponent(paymentId)}/status`);
     }
   });
 })();

@@ -2,33 +2,39 @@ import { env } from '../config/env.js';
 import { SERVICOS_CATALOGO } from '../data/servicos.js';
 import { AppError } from '../middlewares/errorHandler.js';
 
-export function createServicosService({ paymentConfig = env.payment, supportConfig = env.support } = {}) {
+export function createServicosService({
+  mercadoPagoService = null,
+  mercadoPagoConfig = env.mercadoPago,
+  supportConfig = env.support
+} = {}) {
+  function isMercadoPagoAvailable() {
+    if (mercadoPagoService) return mercadoPagoService.isAvailable();
+    return Boolean(mercadoPagoConfig.enabled && mercadoPagoConfig.accessToken);
+  }
+
   function buildPaymentInfo(servico) {
     if (servico.tipoFormulario === 'consulta') {
       return {
+        provider: 'mercadopago',
         disponivel: false,
+        sandbox: Boolean(mercadoPagoConfig.sandbox),
         gratuito: true,
         sobConsulta: false,
-        valorFormatado: servico.precoFormatado,
-        pixQrUrl: '',
-        pixCode: '',
-        cardCheckoutUrl: ''
+        valorCentavos: 0,
+        valorFormatado: servico.precoFormatado
       };
     }
 
-    const hasMethods = Boolean(
-      paymentConfig.pixQrUrl || paymentConfig.pixCode || paymentConfig.cardCheckoutUrl
-    );
+    const mpAvailable = isMercadoPagoAvailable();
 
     return {
-      disponivel: Boolean(paymentConfig.enabled && hasMethods && !servico.sobConsulta),
+      provider: 'mercadopago',
+      disponivel: Boolean(mpAvailable && !servico.sobConsulta),
+      sandbox: Boolean(mercadoPagoConfig.sandbox),
       gratuito: false,
       sobConsulta: servico.sobConsulta,
       valorCentavos: servico.precoCentavos,
-      valorFormatado: servico.precoFormatado,
-      pixQrUrl: paymentConfig.enabled ? paymentConfig.pixQrUrl : '',
-      pixCode: paymentConfig.enabled ? paymentConfig.pixCode : '',
-      cardCheckoutUrl: paymentConfig.enabled ? paymentConfig.cardCheckoutUrl : ''
+      valorFormatado: servico.precoFormatado
     };
   }
 

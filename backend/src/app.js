@@ -4,6 +4,7 @@ import { env } from './config/env.js';
 import { createCnpjService } from './services/cnpjService.js';
 import { createCepService } from './services/cepService.js';
 import { createOcupacoesService } from './services/ocupacoesService.js';
+import { createMercadoPagoService } from './services/mercadoPagoService.js';
 import { createServicosService } from './services/servicosService.js';
 import { createPedidosService } from './services/pedidosService.js';
 import { createApiRouter } from './routes/index.js';
@@ -12,6 +13,7 @@ import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 export function createApp(overrides = {}) {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
   const corsOrigin = overrides.corsOrigin ?? env.corsOrigin;
   app.use(
@@ -28,10 +30,21 @@ export function createApp(overrides = {}) {
 
   app.use(express.json({ limit: '100kb' }));
 
+  const mercadoPagoConfig = overrides.mercadoPagoConfig ?? env.mercadoPago;
+  const mercadoPagoService =
+    overrides.mercadoPagoService ||
+    createMercadoPagoService({
+      config: mercadoPagoConfig,
+      appPublicUrl: overrides.appPublicUrl ?? env.appPublicUrl,
+      paymentClient: overrides.mpPaymentClient ?? null,
+      preferenceClient: overrides.mpPreferenceClient ?? null
+    });
+
   const servicosService =
     overrides.servicosService ||
     createServicosService({
-      paymentConfig: overrides.paymentConfig ?? env.payment,
+      mercadoPagoService,
+      mercadoPagoConfig,
       supportConfig: overrides.supportConfig ?? env.support
     });
 
@@ -44,6 +57,7 @@ export function createApp(overrides = {}) {
       createCepService({ fetchImpl: overrides.fetchImpl ?? fetch }),
     ocupacoesService:
       overrides.ocupacoesService || createOcupacoesService(),
+    mercadoPagoService,
     servicosService,
     pedidosService:
       overrides.pedidosService ||
@@ -52,6 +66,15 @@ export function createApp(overrides = {}) {
         storagePath: overrides.ordersStoragePath ?? env.storage.ordersPath
       })
   };
+
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'portal-mei-backend',
+      status: 'ok',
+      paymentProvider: 'mercadopago',
+      health: '/api/health'
+    });
+  });
 
   app.use('/api', createApiRouter(services));
   app.use(notFoundHandler);

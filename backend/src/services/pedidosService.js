@@ -37,15 +37,17 @@ export function createPedidosService({
     }
   }
 
-  async function saveOrder(order) {
+  async function withWriteLock(mutator) {
+    let result;
     const operation = async () => {
       await fs.mkdir(path.dirname(storagePath), { recursive: true });
       const orders = await readOrders();
-      orders.push(order);
+      result = await mutator(orders);
       await fs.writeFile(storagePath, JSON.stringify(orders, null, 2) + '\n', 'utf8');
     };
     writeChain = writeChain.then(operation, operation);
     await writeChain;
+    return result;
   }
 
   function validatePayload(payload, servico) {
@@ -55,6 +57,8 @@ export function createPedidosService({
     const email = cleanString(payload?.email, 160);
     const telefoneRaw = cleanString(payload?.telefone, 20);
     const telefoneDigits = telefoneRaw.replace(/\D/g, '');
+    const cpf = cleanString(payload?.cpf, 14);
+    const cpfDigits = cpf.replace(/\D/g, '');
 
     if (!nome) errors.push('Nome é obrigatório.');
     if (!EMAIL_REGEX.test(email)) errors.push('Informe um e-mail válido.');
@@ -62,15 +66,23 @@ export function createPedidosService({
       errors.push('Informe um telefone válido com DDD.');
     }
 
+    // CPF obrigatório em serviços pagos para emissão de cobrança no Mercado Pago (Pix / antifraude)
+    if (!servico.sobConsulta && servico.precoCentavos > 0) {
+      if (cpfDigits.length !== 11) {
+        errors.push('Informe um CPF válido com 11 dígitos.');
+      }
+    } else if (cpf && cpfDigits.length !== 11) {
+      errors.push('CPF inválido.');
+    }
+
     const dados = {
       nome,
       email,
-      telefone: telefoneRaw
+      telefone: telefoneRaw,
+      ...(cpfDigits.length === 11 ? { cpf } : {})
     };
 
     if (servico.tipoFormulario === 'completo') {
-      const cpf = cleanString(payload?.cpf, 14);
-      const cpfDigits = cpf.replace(/\D/g, '');
       const rg = cleanString(payload?.rg, 40);
       const emissor = cleanString(payload?.emissor, 120);
       const outroEmissor = cleanString(payload?.outroEmissor, 100);
@@ -89,7 +101,6 @@ export function createPedidosService({
       const cidade = cleanString(payload?.cidade, 80);
       const estado = cleanString(payload?.estado, 2).toUpperCase();
 
-      if (cpfDigits.length !== 11) errors.push('Informe um CPF com 11 dígitos.');
       if (!rg) errors.push('RG é obrigatório.');
       if (!emissor) errors.push('Órgão emissor é obrigatório.');
       if (emissor === 'outro' && !outroEmissor) {
@@ -121,7 +132,6 @@ export function createPedidosService({
       }
 
       Object.assign(dados, {
-        cpf,
         rg,
         emissor: emissor === 'outro' ? outroEmissor : emissor,
         uf,
@@ -175,10 +185,21 @@ export function createPedidosService({
       valorCentavos: servico.precoCentavos,
       valorFormatado: servico.precoFormatado,
       criadoEm: new Date().toISOString(),
-      dados: dadosValidados
+      atualizadoEm: new Date().toISOString(),
+      dados: dadosValidados,
+      pagamentoMp: {
+        mpPaymentId: null,
+        mpPreferenceId: null,
+        mpStatus: null,
+        mpStatusDetail: null,
+        pix: null,
+        checkoutPro: null
+      }
     };
 
-    await saveOrder(order);
+    await withWriteLock((orders) => {
+      orders.push(order);
+    });
 
     return {
       protocolo: order.protocolo,
@@ -194,14 +215,44 @@ export function createPedidosService({
     };
   }
 
-  async function consultarPedido(protocolo) {
+  async function obterPedidoInterno(protocolo) {
     const code = cleanString(protocolo, 40).toUpperCase();
     const orders = await readOrders();
     const found = orders.find((item) => item.protocolo === code);
     if (!found) {
       throw new AppError('Pedido não encontrado.', 404);
     }
+    return found;
+  }
 
+  async function atualizarPagamentoPedido(protocolo, patch) {
+    const code = cleanString(protocolo, 40).toUpperCase();
+    if (!code) return null;
+
+    return withWriteLock((orders) => {
+      const index = orders.findIndex((item) => item.protocolo === code);
+      if (index === -1) return null;
+
+      const current = orders[index];
+      const pagamentoMp = {
+        ...(current.pagamentoMp || {}),
+        ...(patch.pagamentoMp || {})
+      };
+
+      const updated = {
+        ...current,
+        ...(patch.status ? { status: patch.status } : {}),
+        atualizadoEm: new Date().toISOString(),
+        pagamentoMp
+      };
+
+      orders[index] = updated;
+      return updated;
+    });
+  }
+
+  async function consultarPedido(protocolo) {
+    const found = await obterPedidoInterno(protocolo);
     return {
       protocolo: found.protocolo,
       servicoSlug: found.servicoSlug,
@@ -209,11 +260,22 @@ export function createPedidosService({
       status: found.status,
       valorFormatado: found.valorFormatado,
       criadoEm: found.criadoEm,
+      atualizadoEm: found.atualizadoEm || found.criadoEm,
+      pagamento: {
+        mpPaymentId: found.pagamentoMp?.mpPaymentId || null,
+        mpStatus: found.pagamentoMp?.mpStatus || null,
+        mpStatusDetail: found.pagamentoMp?.mpStatusDetail || null
+      },
       solicitante: {
         nome: found.dados.nome
       }
     };
   }
 
-  return { criarPedido, consultarPedido };
+  return {
+    criarPedido,
+    consultarPedido,
+    obterPedidoInterno,
+    atualizarPagamentoPedido
+  };
 }

@@ -4,8 +4,16 @@
   "description": "Acesso Portal MEI do Empreendedor — arquitetura separada em backend e frontend",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
     "install:backend": "npm --prefix backend install",
+    "build": "node frontend/scripts/build-config.mjs",
     "dev": "node scripts/dev.mjs",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
