@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Assessoria para formalização do MEI | Acesso Portal MEI do Empreendedor</title>
+<link rel="stylesheet" href="../../../css/servico.css">
+<link rel="stylesheet" href="../../../css/abrir-mei.css">
+</head>
+<body>
+<header>Acesso Portal MEI do Empreendedor <small>Atendimento privado e independente</small></header>
+<main>
+  <h1>Assessoria para formalização do MEI</h1>
+
+  <p>Você pode contratar o operador para realizar o serviço quando for possível atuar em seu nome ou pedir um passo a passo para fazer por conta própria.</p>
+  <p><a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor">Fazer por conta própria no canal oficial</a> sem pagar pela assessoria. Guias, tributos ou débitos, quando devidos, são separados do valor do atendimento.</p>
+  <p class="notice">Prévia para teste. Use dados de exemplo. As etapas de contato, dados pessoais, negócio e endereço podem ser preenchidas e revisadas. O pagamento ainda está indisponível.</p>
+
+  <ol id="progress" aria-label="Etapas do cadastro">
+    <li><span aria-hidden="true">1</span>Contato</li>
+    <li><span aria-hidden="true">2</span>Dados pessoais</li>
+    <li><span aria-hidden="true">3</span>Negócio</li>
+    <li><span aria-hidden="true">4</span>Endereço</li>
+    <li><span aria-hidden="true">5</span>Revisão</li>
+  </ol>
+
+  <form id="request" data-service="abrir-mei" data-service-title="Assessoria para formalização do MEI" method="post" novalidate>
+    <section class="step">
+      <h2 tabindex="-1">Cadastro de serviço</h2>
+      <label>Nome<input name="nome" required maxlength="100" autocomplete="off"></label>
+      <label>E-mail<input name="email" required type="email" maxlength="160" autocomplete="off"></label>
+      <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}|[0-9]{10,11}" title="Informe o DDD e o número do telefone." required></label>
+      <div class="actions">
+        <button type="submit">Continuar para dados pessoais</button>
+      </div>
+    </section>
+
+    <section class="step" hidden>
+      <h2 tabindex="-1">Dados pessoais</h2>
+      <div class="form-grid">
+        <label>CPF<input name="cpf" pattern="[0-9]{11}|[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}" inputmode="numeric" placeholder="000.000.000-00" title="Informe 11 dígitos, com ou sem pontos e hífen." required></label>
+        <label>RG<input name="rg" aria-describedby="rg-ajuda" required><small id="rg-ajuda" class="field-hint">Informe o RG como aparece no documento, incluindo eventuais letras.</small></label>
+        <label>Órgão emissor
+          <select name="emissor" required>
+            <option value="">Selecione</option>
+            <option>SSP — Secretaria de Segurança Pública</option>
+            <option>SESP — Secretaria de Estado da Segurança Pública</option>
+            <option>SDS — Secretaria de Defesa Social</option>
+            <option>SEJUSP — Secretaria de Estado de Justiça e Segurança Pública</option>
+            <option>SECC</option>
+            <option>SES ou EST</option>
+            <option>PC — Polícia Civil</option>
+            <option>PCDF — Polícia Civil do Distrito Federal</option>
+            <option>DGPC — Delegacia-Geral da Polícia Civil</option>
+            <option>DIC — Diretoria de Identificação Civil</option>
+            <option>IIRGD — Instituto de Identificação Ricardo Gumbleton Daunt</option>
+            <option>IIFP — Instituto de Identificação Félix Pacheco</option>
+            <option>IIMG — Instituto de Identificação de Minas Gerais</option>
+            <option>IIPR — Instituto de Identificação do Paraná</option>
+            <option>IIGP — Instituto de Identificação Gonçalo Pereira</option>
+            <option>IITB — Instituto de Identificação Tavares Buril</option>
+            <option>II — Instituto de Identificação</option>
+            <option>IGP — Instituto Geral de Perícias</option>
+            <option>DETRAN — Departamento Estadual de Trânsito</option>
+            <option>PF / DPF — Polícia Federal</option>
+            <option value="outro">Outro órgão emissor</option>
+          </select>
+        </label>
+        <label hidden>Informe o órgão emissor<input name="outroEmissor" disabled maxlength="100"></label>
+        <label>UF emissora
+          <select name="uf" required>
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </label>
+        <label>Nascimento<input name="nascimento" type="date" required></label>
+      </div>
+      <fieldset class="confirmacoes">
+        <legend>Confirmações</legend>
+        <label><input type="checkbox" name="confirmarDados" required><span>Declaro que as informações preenchidas estão corretas.</span></label>
+        <label><input type="checkbox" name="confirmarAssessoria" required><span>Estou ciente de que a assessoria prestada pelo Acesso Portal MEI do Empreendedor é privada e opcional. A contratação é paga. O pagamento está indisponível nesta prévia.</span></label>
+        <label><input type="checkbox" name="aceitarTermos" required><span>Li e concordo com os <a href="../../../termos-e-condicoes/" target="_blank" rel="noopener">termos e condições</a>.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="back" data-back>Voltar</button>
+        <button type="submit">Continuar para negócio</button>
+      </div>
+    </section>
+
+    <section class="step" hidden>
+      <h2 tabindex="-1">Negócio</h2>
+      <div class="form-grid">
+        <label>Capital social (R$)<input name="capital" type="number" min="0" step=".01" required></label>
+        <label>Forma de atuação
+          <select name="atuacao" required>
+            <option value="">Selecione</option>
+            <option>Máquinas Automáticas</option>
+            <option>Estabelecimento Fixo</option>
+            <option>Internet</option>
+            <option>Em Local Fixo Fora da Loja</option>
+            <option>Correio</option>
+            <option>Porta a Porta</option>
+            <option>Postos Móveis ou por Ambulante</option>
+            <option>Televenda</option>
+          </select>
+        </label>
+      </div>
+      <label>Ocupação principal
+        <select name="principal" required>
+          <option value="">Selecione</option>
+        </select>
+      </label>
+      <label>Ocupação secundária (opcional)
+        <select name="secundaria">
+          <option value="">Nenhuma</option>
+        </select>
+      </label>
+      <p id="ocupacoes-status" class="field-hint" role="status"></p>
+      <p><a href="https://www.gov.br/mei/quero-ser-mei/atividades-permitidas">Consultar a lista oficial atualizada</a></p>
+      <div class="actions">
+        <button type="button" class="back" data-back>Voltar</button>
+        <button type="submit">Continuar para endereço</button>
+      </div>
+    </section>
+
+    <section class="step" hidden>
+      <h2 tabindex="-1">Endereço</h2>
+      <p>Informe o endereço do seu negócio.</p>
+      <div class="form-grid">
+        <label>CEP<input name="cep" required pattern="[0-9]{5}-?[0-9]{3}" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000"><small id="cep-status" class="field-hint" role="status"></small></label>
+        <label>Logradouro<input name="logradouro" required maxlength="120" placeholder="Rua, avenida etc."></label>
+        <label>Número<input name="numero" required maxlength="15" placeholder="Nº ou s/n"></label>
+        <label>Complemento (opcional)<input name="complemento" maxlength="80" placeholder="Apto, bloco ou casa"></label>
+        <label>Bairro<input name="bairro" required maxlength="80"></label>
+        <label>Cidade<input name="cidade" required maxlength="80"></label>
+        <label>Estado
+          <select name="estado" required>
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="back" data-back>Voltar</button>
+        <button type="submit">Revisar cadastro</button>
+      </div>
+    </section>
+
+    <section class="step" hidden>
+      <h2 tabindex="-1">Revisão do cadastro</h2>
+      <dl id="summary"></dl>
+      <p class="notice">Confira os dados antes de abrir as opções de pagamento.</p>
+      <p id="submit-status" class="form-status" role="status" hidden></p>
+      <div class="actions">
+        <button type="button" class="back" data-back>Voltar para corrigir</button>
+        <button type="button" id="open-payment">Ir para pagamento</button>
+      </div>
+    </section>
+  </form>
+
+  <footer>
+    <a href="../../../#servicos">Voltar aos serviços</a> ·
+    <a href="https://avanco-mei-consultoria.wanderleyjoaquim2002.chatgpt.site/#/consultoria/">Voltar ao site de consultoria</a>
+  </footer>
+
+  <dialog id="payment" aria-labelledby="payment-title">
+    <form method="dialog" class="payment-close"><button class="back" autofocus>Fechar</button></form>
+    <h2 id="payment-title">Pagamento</h2>
+    <p>Assessoria para formalização do MEI <strong>R$ 129,90</strong></p>
+    <p id="payment-protocolo" class="protocolo-badge" hidden></p>
+    <details name="payment-method" open>
+      <summary>Pix</summary>
+      <p id="pix-pending">O QR Code e o código Pix Copia e Cola serão disponibilizados aqui.</p>
+      <img id="pix-qr" alt="QR Code para pagamento via Pix" hidden>
+      <div id="pix-copy-area" hidden>
+        <label>Pix Copia e Cola <input id="pix-code" readonly></label>
+        <button type="button" id="copy-pix">Copiar código Pix</button>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </details>
+    <details name="payment-method">
+      <summary>Cartão</summary>
+      <p id="card-pending">O pagamento por cartão aguarda o link de checkout.</p>
+      <p id="card-checkout-area" hidden><a id="card-checkout" rel="noopener" target="_blank">Abrir checkout do cartão</a></p>
+    </details>
+  </dialog>
+</main>
+<script src="../../../config.js" defer></script>
+<script src="../../../js/api.js" defer></script>
+<script src="../../../js/abrir-mei.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente locais
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Dados gerados em tempo de execução
+backend/data/pedidos.json
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

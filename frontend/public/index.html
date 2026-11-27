@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atendimento MEI | Acesso Portal MEI do Empreendedor</title>
+<link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Acesso Portal MEI do Empreendedor</span>
+    <nav class="header-nav" aria-label="Navegação principal">
+      <a class="nav" href="#servicos">Serviços</a>
+      <a class="nav" href="https://avanco-mei-consultoria.wanderleyjoaquim2002.chatgpt.site/#/consultoria/">Voltar à consultoria</a>
+      <a class="nav" href="#duvidas">Dúvidas frequentes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Seu negócio tem um próximo passo.</h1>
+        <p>Receba orientação para começar como MEI ou cuidar do negócio que você já tem.</p>
+        <div class="hero-actions">
+          <a class="hero-choice primary" href="#servicos">Já sou MEI</a>
+          <a class="hero-choice secondary" href="./servicos-mei/abrir-mei/passo-1/">Ainda não me formalizei</a>
+        </div>
+      </div>
+      <aside class="steps">
+        <h2>Consulta gratuita de CNPJ</h2>
+        <form id="consulta-cnpj">
+          <label for="cnpj">CNPJ</label>
+          <input id="cnpj" required maxlength="18" autocomplete="off" placeholder="00.000.000/0000-00">
+          <button type="submit">Consultar</button>
+        </form>
+        <p id="consulta-status" role="status"></p>
+        <dl id="consulta-resultado" hidden>
+          <dt>Situação cadastral</dt>
+          <dd id="cadastro"></dd>
+          <dt>Órgão responsável pelo CNPJ</dt>
+          <dd>Receita Federal do Brasil</dd>
+          <dt>Enquadramento no MEI</dt>
+          <dd id="enquadramento"></dd>
+          <dt>Dívidas</dt>
+          <dd>Consulta de dívidas indisponível</dd>
+        </dl>
+        <a href="https://servicos.receitafederal.gov.br/">Consultar pendências na Receita Federal</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="catalog" id="servicos" aria-labelledby="titulo-servicos">
+    <div class="wrap">
+      <h2 id="titulo-servicos">Preciso de ajuda com:</h2>
+      <div class="grid">
+        <a class="card" href="./servicos-mei/abrir-mei/passo-1/">
+          <h3>Assessoria para formalização do MEI</h3>
+          <p>Apoio para começar como MEI.</p>
+          <span>Ver serviço</span>
+        </a>
+        <a class="card" href="./servicos-mei/regularizar-mei/passo-1/">
+          <h3>Suporte para regularização do CNPJ</h3>
+          <p>Apoio para entender e tratar pendências do MEI.</p>
+          <span>Ver serviço</span>
+        </a>
+        <a class="card" href="./servicos-mei/divida-ativa/passo-1/">
+          <h3>Suporte para regularização de dívida ativa</h3>
+          <p>Apoio com débitos inscritos em dívida ativa.</p>
+          <span>Ver serviço</span>
+        </a>
+        <a class="card" href="./servicos-mei/baixar-mei/passo-1/">
+          <h3>Assessoria para encerramento do MEI</h3>
+          <p>Apoio com a baixa do MEI.</p>
+          <span>Ver serviço</span>
+        </a>
+        <a class="card" href="./servicos-mei/consultar-mei/passo-1/">
+          <h3>Suporte para entender a situação cadastral do MEI</h3>
+          <p>Tire dúvidas sobre o que apareceu na consulta do seu cadastro.</p>
+          <span>Solicitar orientação <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="card" href="./servicos-mei/das-mei/passo-1/">
+          <h3>Suporte com as guias DAS do MEI</h3>
+          <p>Apoio com as guias mensais do MEI.</p>
+          <span>Ver serviço</span>
+        </a>
+        <a class="card" href="./servicos-mei/declaracao-anual/passo-1/">
+          <h3>Assessoria para a declaração anual do MEI (DASN-SIMEI)</h3>
+          <p>Apoio com a declaração anual do MEI.</p>
+          <span>Ver serviço</span>
+        </a>
+      </div>
+      <p class="notice"><strong>Ambiente de teste.</strong> Use dados de exemplo ao testar o cadastro. O envio e o pagamento ainda estão indisponíveis.</p>
+    </div>
+  </section>
+
+  <section class="added-benefits" aria-label="Sobre o atendimento">
+    <div class="wrap added-grid">
+      <article>
+        <h2>Orientação em cada etapa</h2>
+        <p>Saiba quais informações separar para conversar sobre o seu MEI.</p>
+      </article>
+      <article>
+        <h2>Uso dos dados na prévia</h2>
+        <p>O preenchimento de teste acontece em ambiente local separado entre visual e serviços.</p>
+      </article>
+      <article>
+        <h2>Confira antes de concluir</h2>
+        <p>Confira o nome, o telefone e o e-mail antes de prosseguir.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="added-process" aria-labelledby="added-process-title">
+    <div class="wrap">
+      <h2 id="added-process-title">Como funciona o pedido</h2>
+      <ol>
+        <li><h3>Escolha o serviço</h3><p>Selecione o assunto que você precisa resolver.</p></li>
+        <li><h3>Preencha o formulário</h3><p>Informe os dados solicitados para o serviço escolhido.</p></li>
+        <li><h3>Revise o pedido</h3><p>Confira o que preencheu e volte para corrigir se precisar.</p></li>
+        <li><h3>Combine o atendimento</h3><p>Escolha entre pedir a execução do serviço ou receber um passo a passo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="added-support" aria-labelledby="added-support-title">
+    <div class="wrap added-support-grid">
+      <div>
+        <h2 id="added-support-title">Em que podemos ajudar?</h2>
+        <p>Escolha o tema do atendimento ou consulte os canais oficiais do MEI.</p>
+      </div>
+      <div class="added-support-links">
+        <a href="#servicos">Ver serviços de orientação <span aria-hidden="true">→</span></a>
+        <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor">Acessar o Portal do Empreendedor <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="duvidas" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Dúvidas Frequentes sobre o MEI</h2>
+      <details>
+        <summary>Quem pode ser MEI?</summary>
+        <div class="faq-answer">
+          <p>Pode se formalizar quem tem 18 anos completos ou é legalmente emancipado a partir dos 16, exerce uma atividade permitida, respeita o limite de faturamento aplicável e não participa de outra empresa como titular, sócio ou administrador. Em 2026, é possível contratar um empregado, remunerado pelo salário mínimo ou pelo piso da categoria. Servidores públicos federais em atividade não podem ser MEI. Servidores estaduais e municipais devem consultar as regras do seu órgão.</p>
+          <p><a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei">Consultar os requisitos no Portal do Empreendedor</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Sou CLT, posso abrir um MEI?</summary>
+        <div class="faq-answer">
+          <p>Sim. Quem trabalha com carteira assinada pode ter um MEI. Confira se há restrições no seu contrato de trabalho, como cláusula de exclusividade ou conflito de interesses. Se houver demissão sem justa causa, o direito ao seguro-desemprego depende dos requisitos do benefício, incluindo a renda própria.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Recebo seguro-desemprego se abrir um MEI?</summary>
+        <div class="faq-answer">
+          <p>Depende. Um dos requisitos é não ter renda própria suficiente para o seu sustento e o da sua família. Ter um CNPJ ativo, por si só, não determina a perda do benefício. Se você já recebe as parcelas e pretende se formalizar, consulte o Ministério do Trabalho e Emprego sobre a sua situação.</p>
+          <p><a href="https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego">Consultar os requisitos do seguro-desemprego</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Perco a pensão por morte se abrir um MEI?</summary>
+        <div class="faq-answer">
+          <p>A abertura de um MEI, por si só, não cancela a pensão por morte do INSS. Se o benefício foi concedido na condição de dependente inválido, o retorno ao trabalho pode levar à revisão do benefício. Consulte o INSS antes de se formalizar nesse caso.</p>
+          <p><a href="https://meu.inss.gov.br/">Consultar o Meu INSS</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Quem recebe aposentadoria por invalidez perde o benefício se abrir MEI?</summary>
+        <div class="faq-answer">
+          <p>Quem recebe aposentadoria por incapacidade permanente, antiga aposentadoria por invalidez, perde o benefício ao voltar voluntariamente ao trabalho, inclusive como MEI. Se você pretende se formalizar, consulte o INSS antes de iniciar a atividade.</p>
+          <p><a href="https://www.gov.br/inss/pt-br/noticias/aposentado-por-incapacidade-permanente-perde-o-beneficio-se-voltar-a-trabalhar">Ver a orientação do INSS sobre o retorno ao trabalho</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Outros tipos de pensão ou benefícios são afetados?</summary>
+        <div class="faq-answer">
+          <ul>
+            <li><strong>Pensão alimentícia.</strong> Abrir um MEI não cancela a pensão automaticamente. Uma mudança comprovada na situação financeira pode fundamentar um pedido judicial de revisão.</li>
+            <li><strong>BPC (LOAS).</strong> Para a pessoa idosa, a renda obtida no negócio pode afetar o critério de renda familiar. Quando a pessoa com deficiência passa a exercer atividade remunerada como MEI, o BPC é suspenso. Quem atende aos requisitos pode solicitar o Auxílio-Inclusão.</li>
+            <li><strong>Pensões especiais ou militares.</strong> Consulte as regras do órgão pagador antes de abrir o CNPJ.</li>
+          </ul>
+          <p><a href="https://www.gov.br/pt-br/servicos/solicitar-auxilio-inclusao-a-pessoa-com-deficiencia">Consultar as regras do Auxílio-Inclusão</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="added-disclosure" aria-labelledby="added-disclosure-title">
+    <div class="wrap">
+      <div>
+        <h2 id="added-disclosure-title">Atendimento privado e independente</h2>
+        <p>O Acesso Portal MEI do Empreendedor oferece orientação privada. O <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor">Portal do Empreendedor no gov.br</a> é o canal oficial para formalização e outros procedimentos do MEI.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Atendimento privado e independente</span>
+    <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor">Portal do Empreendedor no gov.br</a>
+    <a href="./termos-e-condicoes/">Termos e condições</a>
+  </div>
+</footer>
+<script src="./config.js" defer></script>
+<script src="./js/api.js" defer></script>
+<script src="./js/consulta-mei.js" defer></script>
+</body>
+</html>

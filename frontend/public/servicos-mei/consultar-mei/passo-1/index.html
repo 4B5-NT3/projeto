@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suporte para entender a situação cadastral do MEI | Acesso Portal MEI do Empreendedor</title>
+<link rel="stylesheet" href="../../../css/servico.css">
+</head>
+<body>
+<header>Acesso Portal MEI do Empreendedor <small>Atendimento privado e independente</small></header>
+<main>
+  <h1>Suporte para entender a situação cadastral do MEI</h1>
+  <p>Informe o CNPJ para consultar a situação cadastral e o enquadramento no MEI.</p>
+  <section aria-label="Consulta informativa de CNPJ">
+    <h2>Consulta gratuita de CNPJ</h2>
+    <form id="consulta-cnpj">
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" required maxlength="18" autocomplete="off" inputmode="numeric" placeholder="00.000.000/0000-00">
+      <button type="submit">Consultar</button>
+    </form>
+    <p id="consulta-status" role="status"></p>
+    <dl id="consulta-resultado" hidden>
+      <dt>Situação cadastral</dt>
+      <dd id="cadastro"></dd>
+      <dt>Órgão responsável pelo CNPJ</dt>
+      <dd>Receita Federal do Brasil</dd>
+      <dt>Enquadramento no MEI</dt>
+      <dd id="enquadramento"></dd>
+      <dt>Dívidas</dt>
+      <dd>Consulta de dívidas indisponível</dd>
+    </dl>
+    <a href="https://servicos.receitafederal.gov.br/">Consultar pendências na Receita Federal</a>
+  </section>
+  <p><a class="contact" href="https://wa.me/5546991061436">Estou com dúvida</a> <span>WhatsApp (46) 99106-1436</span></p>
+  <footer><a href="../../../#servicos">Voltar aos serviços</a></footer>
+</main>
+<script src="../../../config.js" defer></script>
+<script src="../../../js/api.js" defer></script>
+<script src="../../../js/consulta-mei.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 0 16px;
+}
+
+#progress {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  gap: 5px;
+  list-style: none;
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 24px 0;
+}
+
+#progress span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: #dbe5f9;
+  font-weight: 750;
+}
+
+#progress [data-current] span {
+  background: #0c3098;
+  color: white;
+}
+
+#progress .complete span {
+  background: #fbbc10;
+  color: #142552;
+}
+
+.confirmacoes {
+  margin: 24px 0 0;
+  padding: 14px 16px 4px;
+  border: 1px solid #d5dff5;
+  border-radius: 8px;
+}
+
+.confirmacoes legend {
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.confirmacoes label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.confirmacoes input {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin: 4px 0 0;
+  padding: 0;
+  accent-color: #0c3098;
+}
+
+#payment {
+  box-sizing: border-box;
+  width: min(500px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  border: 1px solid #d5dff5;
+  border-radius: 18px;
+  padding: 24px;
+  color: inherit;
+}
+
+#payment::backdrop {
+  background: #14255299;
+}
+
+#payment .payment-close {
+  float: right;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+#payment details {
+  clear: both;
+  border: 1px solid #d5dff5;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+#payment summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: #0c3098;
+}
+
+#pix-qr {
+  display: block;
+  max-width: min(100%, 240px);
+  margin: 16px auto;
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: #435471;
+  margin-top: 4px;
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suporte para regularização de dívida ativa | Acesso Portal MEI do Empreendedor</title>
+<link rel="stylesheet" href="../../../css/servico.css">
+</head>
+<body>
+<header>Acesso Portal MEI do Empreendedor <small>Atendimento privado e independente</small></header>
+<main>
+  <h1>Suporte para regularização de dívida ativa</h1>
+  <p>Você pode contratar o operador para realizar o serviço quando for possível atuar em seu nome ou pedir um passo a passo para fazer por conta própria.</p>
+  <p><a href="https://www.regularize.pgfn.gov.br/">Fazer por conta própria no canal oficial</a> sem pagar pela assessoria. Guias, tributos ou débitos, quando devidos, são separados do valor do atendimento.</p>
+  <p class="notice">Prévia para teste. Use dados de exemplo. O formulário permite revisar o cadastro. O pagamento ainda está indisponível.</p>
+  <form id="request" data-service="divida-ativa">
+    <h2>Cadastro de serviço</h2>
+    <label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label>
+    <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" minlength="10" maxlength="20" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+    <p>Os demais detalhes podem ser combinados depois com o operador, conforme o serviço escolhido.</p>
+    <p><a href="../../../termos-e-condicoes/" target="_blank" rel="noopener">Ler os termos e condições</a></p>
+    <button type="submit">Revisar cadastro</button>
+    <dl id="review" hidden></dl>
+    <p id="form-status" class="form-status" role="status" hidden></p>
+    <button type="button" id="open-payment" hidden>Ir para pagamento</button>
+  </form>
+  <footer><a href="../../../#servicos">Voltar aos serviços</a></footer>
+  <dialog id="payment" aria-labelledby="payment-title">
+    <h2 id="payment-title">Pagamento</h2>
+    <p><strong id="payment-price">R$ 153,90</strong></p>
+    <p id="payment-protocolo" class="protocolo-badge" hidden></p>
+    <p id="payment-message">O valor acima é pelo serviço privado. O pagamento ainda está indisponível nesta prévia.</p>
+    <form method="dialog"><button>Fechar</button></form>
+  </dialog>
+</main>
+<script src="../../../config.js" defer></script>
+<script src="../../../js/api.js" defer></script>
+<script src="../../../js/cadastro-servico.js" defer></script>
+</body>
+</html>
