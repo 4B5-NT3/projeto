@@ -15,16 +15,17 @@ export function notFoundHandler(req, res) {
 }
 
 export function errorHandler(err, _req, res, _next) {
-  const statusCode = err instanceof AppError ? err.statusCode : 500;
+  const isAppError = err instanceof AppError;
+  const statusCode = isAppError ? err.statusCode : 500;
   const payload = {
-    error: statusCode >= 500 ? 'Erro interno no servidor.' : err.message
+    error: isAppError ? err.message : 'Erro interno no servidor.'
   };
 
-  if (err instanceof AppError && err.details) {
+  if (isAppError && err.details) {
     payload.details = err.details;
   }
 
-  if (statusCode >= 500 && process.env.NODE_ENV !== 'test') {
+  if (!isAppError && process.env.NODE_ENV !== 'test') {
     console.error('[backend:error]', err);
   }
 

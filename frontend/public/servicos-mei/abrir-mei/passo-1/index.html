@@ -178,28 +178,36 @@
 
   <dialog id="payment" aria-labelledby="payment-title">
     <form method="dialog" class="payment-close"><button class="back" autofocus>Fechar</button></form>
-    <h2 id="payment-title">Pagamento</h2>
-    <p>Assessoria para formalização do MEI <strong>R$ 129,90</strong></p>
+    <h2 id="payment-title">Pagamento <span id="mp-sandbox-badge" class="sandbox-badge" hidden>Sandbox</span></h2>
+    <p>Assessoria para formalização do MEI <strong id="payment-price">R$ 129,90</strong></p>
     <p id="payment-protocolo" class="protocolo-badge" hidden></p>
-    <details name="payment-method" open>
-      <summary>Pix</summary>
-      <p id="pix-pending">O QR Code e o código Pix Copia e Cola serão disponibilizados aqui.</p>
+    <p id="payment-message" class="payment-meta">Pagamento processado via Mercado Pago.</p>
+    <details name="payment-method" data-method="pix" open>
+      <summary>Pix (Mercado Pago)</summary>
+      <p id="pix-pending">Gerando QR Code Pix no Mercado Pago…</p>
       <img id="pix-qr" alt="QR Code para pagamento via Pix" hidden>
+      <p id="pix-expiration" class="payment-meta" hidden></p>
       <div id="pix-copy-area" hidden>
         <label>Pix Copia e Cola <input id="pix-code" readonly></label>
-        <button type="button" id="copy-pix">Copiar código Pix</button>
-        <p id="copy-status" role="status"></p>
+        <div class="payment-actions">
+          <button type="button" id="copy-pix">Copiar código Pix</button>
+          <button type="button" id="check-pix-status" class="btn-secondary" hidden>Já paguei — verificar status</button>
+        </div>
+        <p id="copy-status" class="payment-meta" role="status"></p>
       </div>
+      <p><a id="pix-ticket" rel="noopener" target="_blank" hidden>Abrir comprovante/QR Code no Mercado Pago</a></p>
+      <p id="pix-payment-status" class="payment-status" role="status" hidden></p>
     </details>
-    <details name="payment-method">
-      <summary>Cartão</summary>
-      <p id="card-pending">O pagamento por cartão aguarda o link de checkout.</p>
-      <p id="card-checkout-area" hidden><a id="card-checkout" rel="noopener" target="_blank">Abrir checkout do cartão</a></p>
+    <details name="payment-method" data-method="card">
+      <summary>Cartão / Checkout Pro (Mercado Pago)</summary>
+      <p id="card-pending">Abra esta opção para gerar o checkout seguro do Mercado Pago.</p>
+      <p id="card-checkout-area" hidden><a id="card-checkout" class="payment-cta" rel="noopener" target="_blank">Abrir checkout do Mercado Pago</a></p>
     </details>
   </dialog>
 </main>
 <script src="../../../config.js" defer></script>
 <script src="../../../js/api.js" defer></script>
+<script src="../../../js/pagamento-mp.js" defer></script>
 <script src="../../../js/abrir-mei.js" defer></script>
 </body>
 </html>
