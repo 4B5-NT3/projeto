@@ -27,6 +27,26 @@
     <p id="form-status" class="form-status" role="status" hidden></p>
     <button type="button" id="open-payment" hidden>Ir para pagamento</button>
   </form>
+  <section aria-label="Consulta informativa de CNPJ">
+    <h2>Consulta gratuita de CNPJ</h2>
+    <form id="consulta-cnpj">
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" required maxlength="18" autocomplete="off" inputmode="numeric" placeholder="00.000.000/0000-00">
+      <button type="submit">Consultar</button>
+    </form>
+    <p id="consulta-status" role="status"></p>
+    <dl id="consulta-resultado" hidden>
+      <dt>Situação cadastral</dt>
+      <dd id="cadastro"></dd>
+      <dt>Órgão responsável pelo CNPJ</dt>
+      <dd>Receita Federal do Brasil</dd>
+      <dt>Enquadramento no MEI</dt>
+      <dd id="enquadramento"></dd>
+      <dt>Dívidas</dt>
+      <dd>Consulta de dívidas indisponível</dd>
+    </dl>
+    <a href="https://servicos.receitafederal.gov.br/">Consultar pendências na Receita Federal</a>
+  </section>
   <footer><a href="../../../#servicos">Voltar aos serviços</a></footer>
   <dialog id="payment" aria-labelledby="payment-title">
     <form method="dialog" class="payment-close"><button class="back" autofocus>Fechar</button></form>
@@ -61,5 +81,6 @@
 <script src="../../../js/api.js" defer></script>
 <script src="../../../js/pagamento-mp.js" defer></script>
 <script src="../../../js/cadastro-servico.js" defer></script>
+<script src="../../../js/consulta-mei.js" defer></script>
 </body>
 </html>
