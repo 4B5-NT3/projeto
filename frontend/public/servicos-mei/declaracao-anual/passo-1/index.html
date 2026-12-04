@@ -13,6 +13,27 @@
   <h1>Assessoria para a declaração anual do MEI (DASN-SIMEI)</h1>
   <p>Você pode contratar o operador para realizar o serviço quando for possível atuar em seu nome ou pedir um passo a passo para fazer por conta própria.</p>
   <p><a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor">Fazer por conta própria no canal oficial</a> sem pagar pela assessoria. Guias, tributos ou débitos, quando devidos, são separados do valor do atendimento.</p>
+  <section aria-label="Consulta informativa de CNPJ">
+    <h2>Consulta gratuita de CNPJ</h2>
+    <form id="consulta-cnpj">
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" required maxlength="18" autocomplete="off" inputmode="numeric" placeholder="00.000.000/0000-00">
+      <button type="submit">Consultar</button>
+    </form>
+    <p id="consulta-status" role="status"></p>
+    <dl id="consulta-resultado" hidden>
+      <dt>Situação cadastral</dt>
+      <dd id="cadastro"></dd>
+      <dt>Órgão responsável pelo CNPJ</dt>
+      <dd>Receita Federal do Brasil</dd>
+      <dt>Enquadramento no MEI</dt>
+      <dd id="enquadramento"></dd>
+      <dt>Dívidas</dt>
+      <dd>Consulta de dívidas indisponível</dd>
+    </dl>
+    <a href="https://servicos.receitafederal.gov.br/">Consultar pendências na Receita Federal</a>
+  </section>
+
   <p class="notice">Revise os dados antes de prosseguir para o pagamento via Mercado Pago (Pix ou Cartão).</p>
   <form id="request" data-service="declaracao-anual">
     <h2>Cadastro de serviço</h2>
@@ -61,5 +82,6 @@
 <script src="../../../js/api.js" defer></script>
 <script src="../../../js/pagamento-mp.js" defer></script>
 <script src="../../../js/cadastro-servico.js" defer></script>
+<script src="../../../js/consulta-mei.js" defer></script>
 </body>
 </html>
