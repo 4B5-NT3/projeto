@@ -6,6 +6,13 @@
   const serviceTitle = form.dataset.serviceTitle || 'Assessoria para formalização do MEI';
 
   const formatters = {
+    capital(value) {
+      const digits = value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+      if (!digits) return '';
+      const amount = digits.padStart(3, '0');
+      const reais = amount.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return reais + ',' + amount.slice(-2);
+    },
     cpf(value) {
       return value
         .replace(/\D/g, '')
@@ -186,6 +193,9 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (step === panels.length - 1) return;
+    if (step === 2) {
+      form.elements.principal.required = !form.elements.descricaoOcupacao.value.trim();
+    }
 
     for (const field of panels[step].querySelectorAll('input,select,textarea')) {
       if (field.disabled) continue;
@@ -203,7 +213,7 @@
       addSummary('Telefone', form.elements.telefone.value);
       const summaryFields = [
         'cpf', 'rg', 'emissor', 'outroEmissor', 'uf', 'nascimento',
-        'principal', 'secundaria', 'atuacao', 'capital',
+        'principal', 'secundaria', 'descricaoOcupacao', 'atuacao', 'capital',
         'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'estado'
       ];
       for (const name of summaryFields) {
@@ -240,10 +250,11 @@
       outroEmissor: form.elements.outroEmissor.disabled ? '' : form.elements.outroEmissor.value.trim(),
       uf: form.elements.uf.value,
       nascimento: form.elements.nascimento.value,
-      capital: form.elements.capital.value,
+      capital: form.elements.capital.value.replaceAll('.', '').replace(',', '.'),
       atuacao: form.elements.atuacao.value,
       principal: form.elements.principal.value,
       secundaria: form.elements.secundaria.value,
+      descricaoOcupacao: form.elements.descricaoOcupacao.value.trim(),
       cep: form.elements.cep.value.trim(),
       logradouro: form.elements.logradouro.value.trim(),
       numero: form.elements.numero.value.trim(),

@@ -92,6 +92,7 @@ export function createPedidosService({
       const atuacao = cleanString(payload?.atuacao, 80);
       const principal = cleanString(payload?.principal, 250);
       const secundaria = cleanString(payload?.secundaria, 250);
+      const descricaoOcupacao = cleanString(payload?.descricaoOcupacao, 500);
       const cep = cleanString(payload?.cep, 9);
       const cepDigits = cep.replace(/\D/g, '');
       const logradouro = cleanString(payload?.logradouro, 120);
@@ -114,7 +115,7 @@ export function createPedidosService({
         errors.push('Capital social inválido.');
       }
       if (!atuacao) errors.push('Forma de atuação é obrigatória.');
-      if (!principal) errors.push('Ocupação principal é obrigatória.');
+      if (!principal && !descricaoOcupacao) errors.push('Selecione a ocupação principal ou descreva a atividade.');
       if (cepDigits.length !== 8) errors.push('Informe um CEP com 8 dígitos.');
       if (!logradouro) errors.push('Logradouro é obrigatório.');
       if (!numero) errors.push('Número do endereço é obrigatório.');
@@ -139,6 +140,7 @@ export function createPedidosService({
         capital: Number(capital),
         atuacao,
         principal,
+        descricaoOcupacao: descricaoOcupacao || null,
         secundaria: secundaria || null,
         endereco: {
           cep,
